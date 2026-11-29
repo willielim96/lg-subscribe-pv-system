@@ -135,3 +135,6 @@ Not done yet / open items:
 - Test database lg-pv-test still holds one test order TEST-SP-001 (safe to delete).
 
 - Order form: the monthly fee input hides spinner arrows and releases focus on wheel scroll to prevent accidental fee changes. Decimal entry and numeric validation are retained.
+
+
+- 2026-11-29 preview: Cash Buy manual PV starts blank and can be cleared without resetting to zero. Required nonnegative decimal validation remains. Order serialization converts an empty manual PV to numeric zero for other sale types.
