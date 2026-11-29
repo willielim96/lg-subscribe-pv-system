@@ -11,7 +11,7 @@ Last updated: 2026-11-14 (Claude). Status: LIVE in production since 2026-11-14 (
 | Production site (Vercel, branch main) | https://lg-subscribe-pv-system.vercel.app |
 | Vercel project | team lg-pv, project lg-subscribe-pv-system, Git connected 2026-11-14 |
 | Supabase PRODUCTION | project agxbbugecvnaixnamyut (real customer data - never touch without owner approval) |
-| Supabase TEST | project lg-pv-test (zcoeucezvfyispcrlvtw) - used only by Vercel Preview |
+| Supabase TEST | project lg-pv-test (tfolperiohhrjbiazmsd, Willie Testing Free organization) - used only by Vercel Preview |
 | Old static site | index.html on main is served by GitHub Pages (legacy, localStorage only) |
 
 Vercel environment variables: Production = production Supabase; Preview = test Supabase. Only the URL and the publishable key are used (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY). No secret or service-role key is used anywhere in the app.
@@ -138,3 +138,6 @@ Not done yet / open items:
 
 
 - 2026-11-29 preview: Cash Buy manual PV starts blank and can be cleared without resetting to zero. Required nonnegative decimal validation remains. Order serialization converts an empty manual PV to numeric zero for other sale types.
+
+
+- 2026-11-29: Rebuilt the empty test project in Willie Testing (Singapore). Applied the archived test bootstrap plus customer merge, original fee, credit, and permanent cancellation migrations. Vercel Preview URL and publishable key updated. Test authentication users must be recreated and explicitly added to app_users. The bootstrap migration is ONLY for a new empty test database; existing databases must skip it.
