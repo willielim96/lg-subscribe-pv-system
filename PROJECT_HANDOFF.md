@@ -138,3 +138,6 @@ Not done yet / open items:
 
 
 - 2026-11-29 preview: Cash Buy manual PV starts blank and can be cleared without resetting to zero. Required nonnegative decimal validation remains. Order serialization converts an empty manual PV to numeric zero for other sale types.
+
+
+- 2026-12-01 preview: SOF represents handwritten orders awaiting an official number and can repeat. A partial unique index exempts only case-insensitive, trimmed SOF. Other order numbers remain unique, including when replacing SOF during edits. Test migration verified multiple SOF inserts, distinct UUIDs, conversion to an official number, duplicate rejection, and conversion back; checks rolled back. Apply migration to production only on launch approval.
