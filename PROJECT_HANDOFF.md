@@ -148,3 +148,5 @@ Not done yet / open items:
 - 2026-12-29: Owner changed Cash Buy basic commission to manual PV x 15%, paid once. This applies to saved and new eligible orders when the month is recalculated. Cash price remains stored for reference only. Updated the formula shown in Commission and removed the missing-price commission warning. Existing performance bonus, allowance and support calculations still use total PV.
 
 - 2026-12-29 clarification: Cash Buy water purifier manual PV is the base score. Add 300 exactly once for installed orders and use final PV for both goals and the one-time 15% basic commission. Example 1700 + 300 = 2000 PV, commission RM300. Persist the base manual PV so repeated edits/reloads do not compound the bonus. Existing saved Cash Buy water purifier orders also recalculate under this rule.
+
+- 2026-12-29: Cash Buy price entry requires positive whole-ringgit amounts (step 1). Hide spinner controls and release focus on wheel to avoid accidental value changes. Existing stored decimal prices are preserved; editing them requires entering a whole-ringgit price before saving.
