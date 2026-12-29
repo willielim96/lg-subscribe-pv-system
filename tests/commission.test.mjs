@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateCommission } from '../lib/commission.mjs';
+import { fromOrderRow, toOrderRow } from '../lib/order-mapping.mjs';
 const order = {agent:'A', installed_on:'2026-11-14', cancelled:false, sale_type:'subscribe', pv:15000};
 const calc = orders => calculateCommission(orders,'A','2026-11');
 test('15000 PV pays full 15 percent basic and confirmed benefits', () => {
@@ -33,4 +34,17 @@ test('cash PV commission rounds to cents and excludes ineligible orders', () => 
   assert.equal(calc([cash]).cash, 185.18);
   assert.equal(calc([{ ...cash, cancelled: true }, { ...cash, installed_on: null },
     { ...cash, agent: 'B' }, { ...cash, installed_on: '2026-10-01' }]).cash, 0);
+});
+
+test('cash water purifier bonus counts toward targets and 15 percent basic commission', () => {
+  const cash = fromOrderRow(toOrderRow({
+    customer: 'Test', phone: '', order_number: 'SOF', agent: 'A',
+    category: 'Water purifier', model: '', sale_type: 'cash', years: 7,
+    monthly_fee: '', offer: '', manual_pv: 1700, cash_price: 3200,
+    installed_on: '2026-11-14', notes: '',
+  }));
+  const result = calc([cash]);
+  assert.equal(result.totalPV, 2000);
+  assert.equal(result.cash, 300);
+  assert.equal(calc([{ ...cash, cash_price: 9999 }]).cash, 300);
 });
