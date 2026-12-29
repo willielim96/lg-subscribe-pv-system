@@ -50,7 +50,7 @@ Launch checklist (only when the owner says "go live"):
 - Subscribe: (monthly fee - RM10 if Existing+New / New+New) x 17 (5-year) or x 20 (7-year).
 - Half price offer (first 9 months 50%): PV uses the NORMAL monthly fee.
 - Special price: the discounted monthly fee is stored and used.
-- Water purifier: +300 PV per installed unit, once (in its installation month), if the installation date is on or before 2026-12-31. Pending = no bonus. Changing the installation date recalculates automatically.
+- Water purifier: +300 PV per installed unit, once (in its installation month), with no fixed end date; the owner will notify when the promotion ends. Pending = no bonus. Changing the installation date recalculates automatically.
 - Existing + New / New + New: the customer's monthly fee is reduced by RM10 every month; PV and contract total both use the reduced fee.
 - Monthly targets shown: 15,000 PV and 22,100 PV. PV counts in the installation month.
 
@@ -126,11 +126,11 @@ Launch 2026-11-14 (owner confirmed "go live"):
 
 Open Pull Requests: none. Old branches feature/commission-whatsapp and feature/customer-database are merged and may be deleted.
 
-Decided by the owner on 2026-11-14 (live since PR #2): 15% basic commission with no deferral; Existing+New = fee - RM10 for PV and contract; water purifier +300 PV per unit until 2026-12-31 by installation date; merged customers keep their original name; notes; search/filter (no Excel export); Special Price original price.
+Decided by the owner on 2026-11-14 (live since PR #2): 15% basic commission with no deferral; Existing+New = fee - RM10 for PV and contract; water purifier +300 PV per installed subscription unit, ongoing until the owner announces its end; merged customers keep their original name; notes; search/filter (no Excel export); Special Price original price.
 
 Not done yet / open items:
 - Audit history (order_audit_log table exists but the app does not write to it) and agent management UI.
-- Water purifier promotion has no start date (all installs up to 2026-12-31 qualify).
+- Water purifier promotion has no start date (all installed subscription water purifiers qualify until the owner announces the end).
 - Production Supabase: "Allow new users to sign up" is ON (strangers still cannot read data). Recommend turning it off.
 - Test database lg-pv-test still holds one test order TEST-SP-001 (safe to delete).
 
@@ -141,3 +141,6 @@ Not done yet / open items:
 
 
 - 2026-12-01 preview: SOF represents handwritten orders awaiting an official number and can repeat. A partial unique index exempts only case-insensitive, trimmed SOF. Other order numbers remain unique, including when replacing SOF during edits. Test migration verified multiple SOF inserts, distinct UUIDs, conversion to an official number, duplicate rejection, and conversion back; checks rolled back. Apply migration to production only on launch approval.
+
+
+- 2026-12-29: Owner extended the water purifier +300 PV promotion indefinitely until further notice. Removed the 2026-12-31 cutoff. Pending orders earn zero; Cash Buy continues to use manual PV. Tests cover year-end, January 2027 and June 2028.
