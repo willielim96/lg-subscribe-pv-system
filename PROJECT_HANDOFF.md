@@ -152,3 +152,5 @@ Not done yet / open items:
 - 2026-12-29: Cash Buy price entry requires positive whole-ringgit amounts (step 1). Hide spinner controls and release focus on wheel to avoid accidental value changes. Existing stored decimal prices are preserved; editing them requires entering a whole-ringgit price before saving.
 
 - 2026-12-29: Manual PV entry also requires nonnegative integers (step 1), hides spinner controls, and releases focus on wheel. Existing fractional stored scores remain unchanged until the owner edits them to an integer.
+
+- Integer entry clarification: Manual PV and Cash Buy price use text inputs with numeric keyboards, digits-only change handlers and integer patterns so decimal input is rejected during typing/paste, not just at save. Empty input is supported. Existing fractional values must be cleared and re-entered; no automatic rounding.
