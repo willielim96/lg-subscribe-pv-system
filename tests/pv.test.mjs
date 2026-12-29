@@ -18,4 +18,12 @@ test('water purifier bonus follows the installation date, once per unit', () => 
   assert.equal(calculatePV({ ...unit, installed_on: '' }), 0);
   assert.equal(calculatePV({ ...unit, category: 'Washer' }), 2000);
 });
-test('cash uses manual PV', () => assert.equal(calculatePV({...base, sale_type: 'cash', manual_pv: 1234}), 1234));
+test('cash water purifiers add 300 once to manual base PV across years', () => {
+  const cash = { ...base, sale_type: 'cash', manual_pv: 1700 };
+  for (const installed_on of ['2026-12-31', '2027-01-01']) {
+    assert.equal(calculatePV({ ...cash, installed_on }), 2000);
+  }
+  assert.equal(calculatePV({ ...cash, installed_on: null }), 0);
+  assert.equal(calculatePV({ ...cash, category: 'Washer' }), 1700);
+  assert.equal(calculatePV({ ...cash, manual_pv: '1700' }), 2000);
+});
