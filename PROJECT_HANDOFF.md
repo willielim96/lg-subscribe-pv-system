@@ -58,7 +58,7 @@ Launch checklist (only when the owner says "go live"):
 
 Per agent, per installation month, cancelled and pending orders excluded:
 - Subscribe basic: Subscribe PV x 15% (owner rule 2026-11-14: no 70% / 30% split, no deferred commission).
-- Cash Buy: original price x 13%, once.
+- Cash Buy: manually entered PV x 15%, once. cash_price is informational and does not affect commission; missing prices do not make commission incomplete.
 - Performance bonus on total PV: 5% (<5,100), 6% (5,100+), 8% (10,200+), 10% (17,000+), 12% (22,100+).
 - Allowance by total PV: RM800 (5,000+), RM1,000 (8,500+), RM1,500 (12,000+), RM2,500 (15,000+), RM3,000 (20,000+), RM4,000 (30,000+).
 - Support fund Oct-Dec 2026 only: RM500 (7,500+ PV), RM1,000 (15,000+ PV).
@@ -144,3 +144,5 @@ Not done yet / open items:
 
 
 - 2026-12-29: Owner extended the water purifier +300 PV promotion indefinitely until further notice. Removed the 2026-12-31 cutoff. Pending orders earn zero; Cash Buy continues to use manual PV. Tests cover year-end, January 2027 and June 2028.
+
+- 2026-12-29: Owner changed Cash Buy basic commission to manual PV x 15%, paid once. This applies to saved and new eligible orders when the month is recalculated. Cash price remains stored for reference only. Updated the formula shown in Commission and removed the missing-price commission warning. Existing performance bonus, allowance and support calculations still use total PV.
