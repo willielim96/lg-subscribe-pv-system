@@ -18,7 +18,7 @@ test('pending, cancellation and cash preserve scoring', () => {
   assert.equal(pending.status, 'Pending');
   assert.equal(fromOrderRow(pending).pv, 0);
   assert.equal(fromOrderRow({...toOrderRow(form), removed_at: '2026-11-14'}).pv, 0);
-  assert.equal(fromOrderRow(toOrderRow({...form, sale_type: 'cash', manual_pv: 800})).pv, 800);
+  assert.equal(fromOrderRow(toOrderRow({...form, sale_type: 'cash', manual_pv: 800})).pv, 1100);
 });
 test('notes and special original price round-trip', () => {
   const special = toOrderRow({ ...form, offer: 'special', monthly_fee: 60, original_fee: 90, notes: '  call after 6pm ' });
@@ -38,4 +38,15 @@ test('Credit flag can be set and cleared without changing installation or PV', (
   assert.equal(cleared.is_credit, false);
   assert.equal(marked.installed_on, cleared.installed_on);
   assert.equal(marked.pv, cleared.pv);
+});
+
+test('cash manual base PV stays unchanged through repeated save and reload', () => {
+  const cash = { ...form, sale_type: 'cash', manual_pv: 1700 };
+  const first = fromOrderRow(toOrderRow(cash));
+  const second = fromOrderRow(toOrderRow(first));
+  assert.equal(first.manual_pv, 1700);
+  assert.equal(first.pv, 2000);
+  assert.equal(second.manual_pv, 1700);
+  assert.equal(second.pv, 2000);
+  assert.equal(fromOrderRow({ ...toOrderRow(cash), removed_at: '2026-12-29' }).pv, 0);
 });
