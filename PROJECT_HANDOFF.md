@@ -46,11 +46,11 @@ Launch checklist (only when the owner says "go live"):
 ## 4. PV rules (lib/pv.mjs - do not change without owner approval)
 
 - Pending (no installation date) = 0 PV. Cancelled = 0 PV.
-- Cash Buy: PV = manual PV entered.
+- Cash Buy: PV = manual base PV entered, plus 300 for installed water purifiers while the promotion is active.
 - Subscribe: (monthly fee - RM10 if Existing+New / New+New) x 17 (5-year) or x 20 (7-year).
 - Half price offer (first 9 months 50%): PV uses the NORMAL monthly fee.
 - Special price: the discounted monthly fee is stored and used.
-- Water purifier: +300 PV per installed unit, once (in its installation month), if the installation date is on or before 2026-12-31. Pending = no bonus. Changing the installation date recalculates automatically.
+- Water purifier: +300 PV per installed unit, once (in its installation month), with no fixed end date; the owner will notify when the promotion ends. Pending = no bonus. Changing the installation date recalculates automatically.
 - Existing + New / New + New: the customer's monthly fee is reduced by RM10 every month; PV and contract total both use the reduced fee.
 - Monthly targets shown: 15,000 PV and 22,100 PV. PV counts in the installation month.
 
@@ -58,7 +58,7 @@ Launch checklist (only when the owner says "go live"):
 
 Per agent, per installation month, cancelled and pending orders excluded:
 - Subscribe basic: Subscribe PV x 15% (owner rule 2026-11-14: no 70% / 30% split, no deferred commission).
-- Cash Buy: original price x 13%, once.
+- Cash Buy: final Cash Buy PV (manual base PV + applicable 300 water purifier bonus) x 15%, once. cash_price is informational and does not affect commission; missing prices do not make commission incomplete.
 - Performance bonus on total PV: 5% (<5,100), 6% (5,100+), 8% (10,200+), 10% (17,000+), 12% (22,100+).
 - Allowance by total PV: RM800 (5,000+), RM1,000 (8,500+), RM1,500 (12,000+), RM2,500 (15,000+), RM3,000 (20,000+), RM4,000 (30,000+).
 - Support fund Oct-Dec 2026 only: RM500 (7,500+ PV), RM1,000 (15,000+ PV).
@@ -126,11 +126,11 @@ Launch 2026-11-14 (owner confirmed "go live"):
 
 Open Pull Requests: none. Old branches feature/commission-whatsapp and feature/customer-database are merged and may be deleted.
 
-Decided by the owner on 2026-11-14 (live since PR #2): 15% basic commission with no deferral; Existing+New = fee - RM10 for PV and contract; water purifier +300 PV per unit until 2026-12-31 by installation date; merged customers keep their original name; notes; search/filter (no Excel export); Special Price original price.
+Decided by the owner on 2026-11-14 (live since PR #2): 15% basic commission with no deferral; Existing+New = fee - RM10 for PV and contract; water purifier +300 PV per installed subscription unit, ongoing until the owner announces its end; merged customers keep their original name; notes; search/filter (no Excel export); Special Price original price.
 
 Not done yet / open items:
 - Audit history (order_audit_log table exists but the app does not write to it) and agent management UI.
-- Water purifier promotion has no start date (all installs up to 2026-12-31 qualify).
+- Water purifier promotion has no start date (all installed subscription water purifiers qualify until the owner announces the end).
 - Production Supabase: "Allow new users to sign up" is ON (strangers still cannot read data). Recommend turning it off.
 - Test database lg-pv-test still holds one test order TEST-SP-001 (safe to delete).
 
@@ -141,3 +141,16 @@ Not done yet / open items:
 
 
 - 2026-12-01 preview: SOF represents handwritten orders awaiting an official number and can repeat. A partial unique index exempts only case-insensitive, trimmed SOF. Other order numbers remain unique, including when replacing SOF during edits. Test migration verified multiple SOF inserts, distinct UUIDs, conversion to an official number, duplicate rejection, and conversion back; checks rolled back. Apply migration to production only on launch approval.
+
+
+- 2026-12-29: Owner extended the water purifier +300 PV promotion indefinitely until further notice. Removed the 2026-12-31 cutoff. Pending orders earn zero; Cash Buy water purifiers also receive the 300 PV bonus on top of manual base PV. Tests cover year-end, January 2027 and June 2028.
+
+- 2026-12-29: Owner changed Cash Buy basic commission to manual PV x 15%, paid once. This applies to saved and new eligible orders when the month is recalculated. Cash price remains stored for reference only. Updated the formula shown in Commission and removed the missing-price commission warning. Existing performance bonus, allowance and support calculations still use total PV.
+
+- 2026-12-29 clarification: Cash Buy water purifier manual PV is the base score. Add 300 exactly once for installed orders and use final PV for both goals and the one-time 15% basic commission. Example 1700 + 300 = 2000 PV, commission RM300. Persist the base manual PV so repeated edits/reloads do not compound the bonus. Existing saved Cash Buy water purifier orders also recalculate under this rule.
+
+- 2026-12-29: Cash Buy price entry requires positive whole-ringgit amounts (step 1). Hide spinner controls and release focus on wheel to avoid accidental value changes. Existing stored decimal prices are preserved; editing them requires entering a whole-ringgit price before saving.
+
+- 2026-12-29: Manual PV entry also requires nonnegative integers (step 1), hides spinner controls, and releases focus on wheel. Existing fractional stored scores remain unchanged until the owner edits them to an integer.
+
+- Integer entry clarification: Manual PV and Cash Buy price use text inputs with numeric keyboards, digits-only change handlers and integer patterns so decimal input is rejected during typing/paste, not just at save. Empty input is supported. Existing fractional values must be cleared and re-entered; no automatic rounding.
